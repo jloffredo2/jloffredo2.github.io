@@ -16,7 +16,7 @@ description: "Publications and working papers by Joe Loffredo on election policy
 :::
 
 ::: {.pub}
-**Loffredo, Joseph R.** and Suyeol Yun. 2025. "[Agent-Enhanced Large Language Models for Researching Political Institutions](http://dx.doi.org/10.1561/113.00000125)." *Journal of Political Institutions and Political Economy* 6 (3-4). 277-300.
+**Loffredo, Joseph R.** and Suyeol Yun. 2025. "[Agent-Enhanced Large Language Models for Researching Political Institutions](https://doi.org/10.1561/113.00000125)." *Journal of Political Institutions and Political Economy* 6 (3-4). 277-300.
 
 <div class="meta">
 <details class="wp"><summary>Abstract</summary></details>

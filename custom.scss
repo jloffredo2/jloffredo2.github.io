@@ -184,12 +184,16 @@ code {
   .navbar .navbar-nav .nav-link.active .menu-text::after { bottom: -4px; }
 }
 
-// Align body text with the 24px inner padding of the navbar/footer containers.
-// The #quarto-content prefix is needed to outrank Quarto's `#quarto-content > *`
-// padding rule.
+// Put body text in the same 1200px, 24px-padded container as the navbar and
+// footer so all three share a left edge. Quarto's page grid would otherwise
+// inset main ~38px further. The #quarto-content prefix is needed to outrank
+// Quarto's `#quarto-content > *` padding rule.
 #quarto-content > main.content {
+  grid-column: screen-start / screen-end;
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
   padding: 0 24px;
-  margin-top: 0;
 }
 
 // Quarto's nav JS sets an inline min-height on this element; override it so
@@ -212,20 +216,6 @@ code {
   grid-template-columns: 1.5fr .72fr;
   gap: 56px;
   align-items: center;
-}
-
-.hero h1 {
-  font-size: 2.9rem;
-  margin-bottom: .35em;
-}
-
-.hero .tagline {
-  font-family: $headings-font-family;
-  font-size: 1.35rem;
-  line-height: 1.4;
-  color: $ink;
-  font-weight: 400;
-  margin-bottom: .8em;
 }
 
 .hero .bio {
@@ -407,6 +397,10 @@ footer.footer .nav-footer {
   min-height: 0;
 }
 
+// The right slot is unused but Quarto always emits it (holding &nbsp;); left
+// in, it wraps onto a second grid row and pads the bottom of the footer.
+footer.footer .nav-footer-right { display: none; }
+
 footer.footer .nav-footer-left,
 footer.footer .nav-footer-center,
 footer.footer .nav-footer-right {
@@ -473,16 +467,16 @@ footer.footer .footer-copy {
     gap: 30px;
   }
 
-  .hero .bio,
-  .hero .tagline {
+  .hero .bio {
     margin-left: auto;
     margin-right: auto;
   }
 
-  .portrait {
-    max-width: 240px;
-    grid-row: 1;
-  }
+  .portrait { max-width: 240px; }
+
+  // Photo above the bio when stacked. Must target the grid item (the
+  // wrapper div), not the <img> inside it.
+  .hero-photo { grid-row: 1; }
 
   footer.footer .nav-footer {
     grid-template-columns: 1fr;
@@ -492,8 +486,4 @@ footer.footer .footer-copy {
 
 @media (max-width: 620px) {
   body { font-size: 16px; }
-
-  .hero h1 { font-size: 2.2rem; }
-
-  .hero .tagline { font-size: 1.15rem; }
 }
